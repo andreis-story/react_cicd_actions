@@ -23,3 +23,18 @@ jobs:
               run: npm ci
             - name: Run Tests
               run: npm run test
+    deploy:
+        runs-on: ubuntu-latest
+        steps:
+             - name: "Get code"
+               uses: actions/checkout@v7.0.1
+             - name: Install node 20
+               uses: actions/setup-node@v4
+               with:
+                 node-version: 20
+             - name: Install Dependencies
+               run: npm ci
+             - name: Build Project
+               run: npm run build
+             - name: Deploy
+               run: echo "Successfully Deployment"
