@@ -14,9 +14,9 @@ jobs:
             #     echo "${{toJson(github)}}"
             #     git clone https://github.com/${{github.repository}}.git
             - name: Install node 20
-              uses: actions/setup-node@v4
+              uses: actions/setup-node@v7
               with:
-                node-version: 20
+                node-version: 26
             - name : print node version
               run: node -v
             - name: Install Dependencies
